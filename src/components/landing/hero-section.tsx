@@ -9,16 +9,16 @@ const HeroSection = () => {
   const appScreenshot2 = PlaceHolderImages.find(img => img.id === 'app-screenshot-2');
 
   return (
-    <section className="py-16 md:py-24 lg:py-32 bg-secondary/30">
+    <section className="py-16 md:py-24 lg:py-32 bg-secondary/30 text-center">
       <div className="container grid lg:grid-cols-2 gap-12 items-center">
         <div className="space-y-6">
           <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-primary">
             Aapki Awaaz, Sarkar Tak.
           </h1>
-          <p className="max-w-2xl text-lg text-muted-foreground">
+          <p className="max-w-2xl text-lg text-muted-foreground mx-auto">
             JanMitra empowers citizens of Jharkhand to report civic issues like potholes, garbage, and broken streetlights directly to municipal authorities.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" className="text-lg">
               <Megaphone className="mr-2 h-5 w-5" /> Report an Issue
             </Button>
@@ -28,7 +28,7 @@ const HeroSection = () => {
           </div>
           <div className="pt-4">
             <p className="font-semibold mb-2">Check your complaint status:</p>
-            <div className="flex w-full max-w-md items-center space-x-2">
+            <div className="flex w-full max-w-md items-center space-x-2 mx-auto">
               <Input type="text" placeholder="Enter Complaint ID" className="h-12 text-base" />
               <Button type="submit" size="lg">
                 <Search className="mr-2 h-5 w-5" /> Search

@@ -53,8 +53,8 @@ const FeaturesSection = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, index) => (
-            <Card key={index} className="shadow-sm hover:shadow-lg transition-shadow border-l-4 border-primary">
-              <CardHeader className="flex flex-row items-center gap-4">
+            <Card key={index} className="shadow-sm hover:shadow-lg transition-shadow border-l-4 border-primary text-center">
+              <CardHeader className="flex flex-col items-center gap-4">
                 <div className="p-3 bg-primary/10 rounded-full">
                   <feature.icon className="h-6 w-6 text-primary" />
                 </div>

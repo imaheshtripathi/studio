@@ -15,7 +15,7 @@ const GovDashboardSection = () => {
 
   return (
     <section id="government" className="py-16 md:py-24 bg-background">
-      <div className="container grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container grid lg:grid-cols-2 gap-12 items-center text-center lg:text-left">
         <div className="space-y-6">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">For Government Officials</h2>
           <p className="text-lg text-muted-foreground">
@@ -23,7 +23,7 @@ const GovDashboardSection = () => {
           </p>
           <div className="grid sm:grid-cols-2 gap-6 pt-4">
             {features.map((feature) => (
-              <div key={feature.title} className="flex items-start gap-4">
+              <div key={feature.title} className="flex items-start gap-4 text-left">
                 <div className="p-2 bg-accent/10 rounded-full mt-1">
                    <feature.icon className="h-6 w-6 text-accent" />
                 </div>

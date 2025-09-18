@@ -12,7 +12,7 @@ const comparisonData = [
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-16 md:py-24 bg-secondary/30">
+    <section id="about" className="py-16 md:py-24 bg-secondary/30 text-center">
       <div className="container space-y-16">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">About JanMitra</h2>
@@ -42,7 +42,7 @@ const AboutSection = () => {
                 <TableBody>
                   {comparisonData.map((item) => (
                     <TableRow key={item.feature}>
-                      <TableCell className="font-medium">{item.feature}</TableCell>
+                      <TableCell className="font-medium text-left">{item.feature}</TableCell>
                       <TableCell className="text-center">
                         {item.janmitra ? <Check className="h-5 w-5 text-green-600 mx-auto" /> : <X className="h-5 w-5 text-red-500 mx-auto" />}
                       </TableCell>

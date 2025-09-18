@@ -28,7 +28,7 @@ const CommunityImpactSection = () => {
   const mapImage = PlaceHolderImages.find(img => img.id === 'interactive-map-preview');
 
   return (
-    <section id="community" className="py-16 md:py-24 bg-secondary/30">
+    <section id="community" className="py-16 md:py-24 bg-secondary/30 text-center">
       <div className="container space-y-16">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">Community Impact</h2>
@@ -43,7 +43,7 @@ const CommunityImpactSection = () => {
             return (
               <Card key={testimonial.name} className="flex flex-col shadow-lg">
                 <CardContent className="pt-6 flex-grow">
-                  <p className="text-muted-foreground italic">"{testimonial.quote}"</p>
+                  <p className="text-muted-foreground italic text-left">"{testimonial.quote}"</p>
                 </CardContent>
                 <CardFooter className="flex items-center gap-4 mt-4">
                   {avatar && (
@@ -52,7 +52,7 @@ const CommunityImpactSection = () => {
                         <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                   )}
-                  <div>
+                  <div className="text-left">
                     <p className="font-semibold text-foreground">{testimonial.name}</p>
                     <p className="text-sm text-muted-foreground">{testimonial.location}</p>
                   </div>
