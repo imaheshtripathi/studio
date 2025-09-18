@@ -162,4 +162,11 @@ export default function LoginPage() {
                     Login as Official
                   </Button>
                 </form>
-              </
+              </Form>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
