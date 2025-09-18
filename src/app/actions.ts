@@ -2,7 +2,8 @@
 'use server';
 
 import { faqChatbot, FAQChatbotInput } from '@/ai/flows/ai-faq-chatbot';
-import { aiIssueSuggestion, AIIssueSuggestionInput } from '@/ai/flows/ai-issue-suggestion';
+import { aiIssueSuggestion } from '@/ai/flows/ai-issue-suggestion';
+import { AIIssueSuggestionInput } from '@/ai/schemas/ai-issue-suggestion-schemas';
 
 export async function getFaqResponse(input: FAQChatbotInput): Promise<{answer?: string, error?: string}> {
   try {

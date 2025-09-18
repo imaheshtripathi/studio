@@ -4,23 +4,16 @@
  * @fileOverview Provides AI-powered suggestions for resolving civic issues.
  * 
  * - aiIssueSuggestion - A function that returns a suggested resolution for a given issue.
- * - AIIssueSuggestionInput - The input type for the aiIssueSuggestion function.
- * - AIIssueSuggestionOutput - The return type for the aiIssueSuggestion function.
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { 
+  AIIssueSuggestionInput,
+  AIIssueSuggestionInputSchema, 
+  AIIssueSuggestionOutput,
+  AIIssueSuggestionOutputSchema
+} from '@/ai/schemas/ai-issue-suggestion-schemas';
 
-export const AIIssueSuggestionInputSchema = z.object({
-  title: z.string().describe('The title of the civic issue.'),
-  description: z.string().describe('The detailed description of the civic issue.'),
-});
-export type AIIssueSuggestionInput = z.infer<typeof AIIssueSuggestionInputSchema>;
-
-export const AIIssueSuggestionOutputSchema = z.object({
-  suggestion: z.string().describe('An AI-generated suggestion for how to resolve the issue, based on past data.'),
-});
-export type AIIssueSuggestionOutput = z.infer<typeof AIIssueSuggestionOutputSchema>;
 
 export async function aiIssueSuggestion(input: AIIssueSuggestionInput): Promise<AIIssueSuggestionOutput> {
   return aiIssueSuggestionFlow(input);
