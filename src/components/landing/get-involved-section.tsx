@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -27,34 +28,32 @@ const GetInvolvedSection = () => {
                 Web Dashboard
             </Button>
              <Button size="lg" variant="outline" className="text-lg">
-                <svg className="w-6 h-6 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M7.403 2.538a.75.75 0 0 0-1.047.234l-3.001 5a.75.75 0 0 0 .653 1.103h6.002a.75.75 0 0 0 .653-1.103l-3.001-5a.75.75 0 0 0-.259-.234zm.13 1.25L9.46 7.375H5.54l1.928-3.587.065-.125zM15.42 12.56a.75.75 0 0 0-1.012.36l-2.002 4.003a.75.75 0 0 0 .676 1.076h4.004a.75.75 0 0 0 .676-1.076l-2.002-4.003a.75.75 0 0 0-.34-.36zm.134 1.25L16.94 17h-2.84l1.386-3.19.054-.125zM15.998 2.5a.75.75 0 0 0-.676 1.076l2.002 4.003a.75.75 0 0 0 1.012-.36l2.002-4.003A.75.75 0 0 0 19.324.5h-4.004a.75.75 0 0 0-.646.33L14.62 1.5H11V.75a.75.75 0 0 0-1.5 0V1.5H7.724a.75.75 0 0 0-.724 1.038L9.88 7.75H4.12l2.88-5.212a.75.75 0 1 0-1.3-.724L2.012 7.75A2.25 2.25 0 0 0 3.96 10.5h6.29l-1.928-3.587-.065-.125.044.075-2.001-4.003a.75.75 0 0 0-1.012.36L3.002 9h.001L3 9.002l-2.002-4a.75.75 0 1 0-1.342.672L1.75 9.875v.25l1.001 2.002-2.001 4.003a.75.75 0 1 0 1.342.672L4.186 17H9.5v5.75a.75.75 0 0 0 1.5 0V17h3.814l-2.88 5.213a.75.75 0 1 0 1.3.724L16.12 17h4.848a2.25 2.25 0 0 0 1.948-3.375l-2.001-4.003v-.25l-2.002-4.003a2.25 2.25 0 0 0-3.88-.002z"/></svg>
-                Get on Google Play
+                <svg className="w-6 h-6 mr-2" viewBox="0 0 24 24" fill="currentColor"><path d="M7.403 2.538a.75.75 0 0 0-1.047.234l-3.001 5a.75.75 0 0 0 .653 1.103h6.002a.75.75 0 0 0 .653-1.103l-3.001-5a.75.75 0 0 0-.259-.234zm.13 1.25L9.46 7.375H5.54l1.928-3.587.065-.125zM15.42 12.56a.75.75 0 0 0-1.012.36l-2.002 4.003a.75.75 0 0 0 .676 1.076h4.004a.75.75 0 0 0 .676-1.076l-2.002-4.003a.75.75 0 0 0-.34-.36zm.134 1.25L16.94 17h-2.84l1.386-3.19.054-.125zM15.998 2.5a.75.75 0 0 0-.676 1.076l2.002 4.003a.75.75 0 0 0 .676 1.076l2.002-4.003a.75.75 0 0 0-.676-1.076L15.998 2.5z"/></svg>
+                Download App
             </Button>
           </div>
         </div>
         <div>
           <Card className="shadow-lg">
-            <CardHeader className="text-center">
-              <CardTitle>Contact Us for Partnerships</CardTitle>
-              <CardDescription>
-                We are looking for collaborators to expand our impact.
-              </CardDescription>
+            <CardHeader>
+              <CardTitle>Contact Us</CardTitle>
+              <CardDescription>Have a question or want to partner with us? Send a message.</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2 text-left">
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" placeholder="Your Name" required/>
+                    <Label htmlFor="name">Name</Label>
+                    <Input id="name" placeholder="Your Name" />
                   </div>
                   <div className="space-y-2 text-left">
                     <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" placeholder="you@example.com" required/>
+                    <Input id="email" type="email" placeholder="Your Email" />
                   </div>
                 </div>
                 <div className="space-y-2 text-left">
                   <Label htmlFor="message">Message</Label>
-                  <Textarea id="message" placeholder="Your message..." required/>
+                  <Textarea id="message" placeholder="Your Message" />
                 </div>
                 <Button type="submit" className="w-full">Send Message</Button>
               </form>
