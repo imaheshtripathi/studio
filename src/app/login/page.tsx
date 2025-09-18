@@ -68,7 +68,7 @@ export default function LoginPage() {
     // In a real app, you would handle authentication here.
     console.log('Citizen Login:', values);
     // For demo purposes, we'll just redirect to the citizen dashboard.
-    router.push('/citizen/dashboard');
+    router.push(`/citizen/dashboard?name=${encodeURIComponent(values.name)}&email=${encodeURIComponent(values.email)}`);
   }
 
   function onOfficialSubmit(values: z.infer<typeof officialFormSchema>) {

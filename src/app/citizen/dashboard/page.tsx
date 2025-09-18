@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { PlusCircle, User, MapPin, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,12 +24,15 @@ import { Badge } from '@/components/ui/badge';
 import ReportIssueDialog from '@/components/citizen/report-issue-dialog';
 import { mockIssues, mockCitizens, Issue } from '@/lib/mock-data';
 
-export default function CitizenDashboard() {
+function CitizenDashboardContent() {
+  const searchParams = useSearchParams();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   
-  // For demo purposes, we'll use a static citizen profile.
-  const citizen = mockCitizens[0];
-  const citizenIssues = mockIssues.filter(issue => issue.citizenId === citizen.id);
+  const citizenName = searchParams.get('name') || mockCitizens[0].name;
+  const citizenEmail = searchParams.get('email') || mockCitizens[0].email;
+  const citizenId = mockCitizens[0].id; // using mock id for filtering issues.
+  
+  const citizenIssues = mockIssues.filter(issue => issue.citizenId === citizenId);
 
   const handleAddNewIssue = (newIssue: Omit<Issue, 'id' | 'citizenId' | 'citizenName' | 'reportedAt' | 'status'>) => {
     // In a real app, you would send this to the server.
@@ -59,11 +63,11 @@ export default function CitizenDashboard() {
               <CardContent className="space-y-4">
                 <div>
                   <p className="font-semibold">Name</p>
-                  <p className="text-muted-foreground">{citizen.name}</p>
+                  <p className="text-muted-foreground">{citizenName}</p>
                 </div>
                 <div>
                   <p className="font-semibold">Email</p>
-                  <p className="text-muted-foreground">{citizen.email}</p>
+                  <p className="text-muted-foreground">{citizenEmail}</p>
                 </div>
               </CardContent>
             </Card>
@@ -112,5 +116,14 @@ export default function CitizenDashboard() {
         onReportIssue={handleAddNewIssue}
       />
     </div>
+  );
+}
+
+
+export default function CitizenDashboard() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <CitizenDashboardContent />
+    </Suspense>
   );
 }
