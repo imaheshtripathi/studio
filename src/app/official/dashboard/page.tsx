@@ -1,8 +1,8 @@
 
 'use client';
 
-import { useState } from 'react';
-import { Bot, CheckCircle, Clock, Lightbulb, Users, BarChart2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Bot, CheckCircle, Clock, Lightbulb, Users, BarChart2, Loader2 } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -29,10 +29,29 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { mockIssues, Issue } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
+import { getIssueSuggestion } from '@/app/actions';
 
 export default function OfficialDashboard() {
   const [issues, setIssues] = useState<Issue[]>(mockIssues);
   const [selectedIssue, setSelectedIssue] = useState<Issue | null>(null);
+  const [aiSuggestion, setAiSuggestion] = useState('');
+  const [isSuggestionLoading, setIsSuggestionLoading] = useState(false);
+
+  useEffect(() => {
+    if (selectedIssue) {
+      const fetchSuggestion = async () => {
+        setIsSuggestionLoading(true);
+        setAiSuggestion('');
+        const response = await getIssueSuggestion({
+          title: selectedIssue.title,
+          description: selectedIssue.description,
+        });
+        setAiSuggestion(response.suggestion || response.error || 'No suggestion available.');
+        setIsSuggestionLoading(false);
+      };
+      fetchSuggestion();
+    }
+  }, [selectedIssue]);
 
   const handleStatusChange = (issueId: string, newStatus: Issue['status']) => {
     setIssues(prevIssues =>
@@ -91,7 +110,14 @@ export default function OfficialDashboard() {
                         {activeIssues.map((issue) => {
                           const timeLeft = getTimeLeft(issue.reportedAt);
                           return (
-                            <TableRow key={issue.id} onClick={() => setSelectedIssue(issue)} className="cursor-pointer hover:bg-muted/50">
+                            <TableRow 
+                              key={issue.id} 
+                              onClick={() => setSelectedIssue(issue)} 
+                              className={cn(
+                                "cursor-pointer hover:bg-muted/50",
+                                selectedIssue?.id === issue.id && 'bg-muted/50'
+                              )}
+                            >
                                 <TableCell>
                                 <div className="font-medium">{issue.citizenName}</div>
                                 <div className="text-xs text-muted-foreground">{new Date(issue.reportedAt).toLocaleString()}</div>
@@ -138,7 +164,7 @@ export default function OfficialDashboard() {
                     </CardTitle>
                     <CardDescription>Suggestions based on the selected issue.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 min-h-[150px]">
                     {selectedIssue ? (
                         <div>
                             <h3 className="font-semibold mb-2">Resolving: "{selectedIssue.title}"</h3>
@@ -146,9 +172,16 @@ export default function OfficialDashboard() {
                                 <p className="text-sm font-medium flex items-center gap-2 mb-2">
                                     <Bot className="h-4 w-4" /> AI Suggestion:
                                 </p>
-                                <p className="text-xs text-muted-foreground">
-                                    Based on 3 similar 'pothole' issues, the typical resolution involves the Public Works Department and takes 36 hours. A similar issue at '{selectedIssue.location}' was resolved last month by patching.
-                                </p>
+                                {isSuggestionLoading ? (
+                                    <div className="flex items-center gap-2 text-muted-foreground">
+                                        <Loader2 className="h-4 w-4 animate-spin"/>
+                                        <span>Generating suggestion...</span>
+                                    </div>
+                                ) : (
+                                    <p className="text-xs text-muted-foreground">
+                                        {aiSuggestion}
+                                    </p>
+                                )}
                             </div>
                         </div>
                     ) : (
