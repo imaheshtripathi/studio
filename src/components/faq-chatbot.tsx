@@ -78,7 +78,7 @@ export default function FaqChatbot() {
       <SheetContent className="flex flex-col">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            <Logo iconClassName="h-5 w-5"/>
+            <Logo iconClassName="w-auto h-6"/>
              <span>Support Chat</span>
           </SheetTitle>
         </SheetHeader>

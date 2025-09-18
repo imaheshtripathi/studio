@@ -1,11 +1,10 @@
-import { Leaf } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 const Logo = ({ className, iconClassName }: { className?: string; iconClassName?: string }) => {
   return (
-    <div className={cn('flex items-center gap-2 text-primary font-bold', className)}>
-      <Leaf className={cn('h-6 w-6 text-foreground', iconClassName)} />
-      <span className="text-xl font-headline">JanMitra Digital</span>
+    <div className={cn('flex items-center gap-2 font-bold', className)}>
+      <Image src="/logo.png" alt="JanMitra Digital Logo" width={180} height={50} className={cn(iconClassName)} />
     </div>
   );
 };

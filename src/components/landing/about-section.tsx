@@ -12,7 +12,7 @@ const comparisonData = [
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-16 md:py-24 bg-secondary/30 text-center">
+    <section id="about" className="py-16 md:py-24 bg-secondary/30">
       <div className="container space-y-16">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">About JanMitra</h2>
@@ -22,7 +22,7 @@ const AboutSection = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-4">
+          <div className="space-y-4 text-center md:text-left">
             <h3 className="font-headline text-2xl font-semibold text-foreground">Why Focus on Jharkhand?</h3>
             <p className="text-muted-foreground">
               JanMitra is tailored for the unique administrative landscape of Jharkhand. By focusing on local municipalities, we empower citizen engagement at the grassroots level, fostering a culture of accountability and direct participation in urban development. Our platform is designed to integrate seamlessly with local government workflows, making it a powerful tool for change within the state.
@@ -30,7 +30,7 @@ const AboutSection = () => {
           </div>
           <Card className="shadow-lg">
             <CardContent className="p-6">
-              <h3 className="font-headline text-2xl font-semibold text-foreground mb-4">JanMitra vs. Existing Apps</h3>
+              <h3 className="font-headline text-2xl font-semibold text-foreground mb-4 text-center">JanMitra vs. Existing Apps</h3>
                <Table>
                 <TableHeader>
                   <TableRow>

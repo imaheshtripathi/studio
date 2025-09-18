@@ -41,18 +41,18 @@ const CommunityImpactSection = () => {
           {testimonials.map((testimonial) => {
             const avatar = PlaceHolderImages.find(img => img.id === testimonial.avatarId);
             return (
-              <Card key={testimonial.name} className="flex flex-col shadow-lg">
+              <Card key={testimonial.name} className="flex flex-col shadow-lg text-center">
                 <CardContent className="pt-6 flex-grow">
-                  <p className="text-muted-foreground italic text-left">"{testimonial.quote}"</p>
+                  <p className="text-muted-foreground italic">"{testimonial.quote}"</p>
                 </CardContent>
-                <CardFooter className="flex items-center gap-4 mt-4">
+                <CardFooter className="flex items-center gap-4 mt-4 justify-center">
                   {avatar && (
                      <Avatar>
                         <AvatarImage src={avatar.imageUrl} alt={testimonial.name} data-ai-hint={avatar.imageHint} />
                         <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                   )}
-                  <div className="text-left">
+                  <div>
                     <p className="font-semibold text-foreground">{testimonial.name}</p>
                     <p className="text-sm text-muted-foreground">{testimonial.location}</p>
                   </div>
@@ -63,7 +63,7 @@ const CommunityImpactSection = () => {
         </div>
 
         {mapImage && (
-          <Card className="overflow-hidden shadow-xl">
+          <Card className="overflow-hidden shadow-xl text-center">
             <CardHeader>
               <h3 className="font-headline text-2xl font-bold text-foreground">Live Issues Map</h3>
               <p className="text-muted-foreground">An overview of reported and resolved issues across Jharkhand.</p>

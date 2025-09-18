@@ -5,11 +5,11 @@ import { Button } from './ui/button';
 
 const Footer = () => {
   return (
-    <footer className="bg-secondary text-secondary-foreground">
+    <footer className="bg-secondary text-secondary-foreground text-center">
       <div className="container py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="space-y-4">
-            <Logo className="text-foreground" iconClassName="text-primary"/>
+          <div className="space-y-4 flex flex-col items-center md:items-start">
+            <Logo className="text-foreground" />
             <p className="text-sm text-muted-foreground">Aapki Awaaz, Sarkar Tak.</p>
             <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} JanMitra Technologies. All rights reserved.</p>
           </div>
@@ -36,7 +36,7 @@ const Footer = () => {
               <p>Email: contact@janmitra.gov.in</p>
               <p>Phone: +91-123-456-7890</p>
             </div>
-            <div className="flex space-x-4 mt-4">
+            <div className="flex space-x-4 mt-4 justify-center md:justify-start">
               <Button variant="ghost" size="icon" asChild>
                 <Link href="#" aria-label="Twitter">
                   <Twitter className="h-5 w-5 text-muted-foreground hover:text-primary" />

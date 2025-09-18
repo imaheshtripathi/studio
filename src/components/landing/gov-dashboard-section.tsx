@@ -15,7 +15,7 @@ const GovDashboardSection = () => {
 
   return (
     <section id="government" className="py-16 md:py-24 bg-background">
-      <div className="container grid lg:grid-cols-2 gap-12 items-center text-center lg:text-left">
+      <div className="container grid lg:grid-cols-2 gap-12 items-center text-center">
         <div className="space-y-6">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">For Government Officials</h2>
           <p className="text-lg text-muted-foreground">
