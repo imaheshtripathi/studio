@@ -1,10 +1,9 @@
 import { cn } from '@/lib/utils';
-import Image from 'next/image';
 
-const Logo = ({ className, iconClassName }: { className?: string; iconClassName?: string }) => {
+const Logo = ({ className }: { className?: string; iconClassName?: string }) => {
   return (
-    <div className={cn('flex items-center gap-2 font-bold', className)}>
-      <Image src="/logo.png" alt="Janmitra Logo" width={180} height={50} className={cn(iconClassName)} />
+    <div className={cn('flex items-center gap-2 font-bold text-2xl text-primary', className)}>
+      <span>Janmitra</span>
     </div>
   );
 };
