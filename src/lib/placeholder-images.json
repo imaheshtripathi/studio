@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "app-screenshot-1",
+      "description": "A screenshot of the JanMitra mobile app issue reporting screen.",
+      "imageUrl": "https://picsum.photos/seed/janmitra1/300/600",
+      "imageHint": "app screen"
+    },
+    {
+      "id": "app-screenshot-2",
+      "description": "A screenshot of the JanMitra mobile app complaint tracking screen.",
+      "imageUrl": "https://picsum.photos/seed/janmitra2/300/600",
+      "imageHint": "app screen"
+    },
+    {
+      "id": "web-dashboard-screenshot",
+      "description": "A screenshot of the JanMitra web dashboard showing analytics.",
+      "imageUrl": "https://picsum.photos/seed/janmitra3/1200/800",
+      "imageHint": "dashboard analytics"
+    },
+    {
+      "id": "comparison-chart-image",
+      "description": "A chart comparing JanMitra features with other civic apps.",
+      "imageUrl": "https://picsum.photos/seed/janmitra4/800/600",
+      "imageHint": "chart comparison"
+    },
+    {
+      "id": "how-it-works-infographic",
+      "description": "An infographic showing the step-by-step process of using JanMitra.",
+      "imageUrl": "https://picsum.photos/seed/janmitra5/1200/400",
+      "imageHint": "infographic process"
+    },
+    {
+      "id": "government-dashboard-preview",
+      "description": "A preview of the dashboard for government officers.",
+      "imageUrl": "https://picsum.photos/seed/janmitra6/800/600",
+      "imageHint": "dashboard interface"
+    },
+    {
+      "id": "interactive-map-preview",
+      "description": "A preview of the interactive map showing reported issues.",
+      "imageUrl": "https://picsum.photos/seed/janmitra7/800/500",
+      "imageHint": "map issues"
+    },
+    {
+      "id": "testimonial-avatar-1",
+      "description": "Avatar for the first testimonial.",
+      "imageUrl": "https://picsum.photos/seed/avatar1/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "testimonial-avatar-2",
+      "description": "Avatar for the second testimonial.",
+      "imageUrl": "https://picsum.photos/seed/avatar2/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "testimonial-avatar-3",
+      "description": "Avatar for the third testimonial.",
+      "imageUrl": "https://picsum.photos/seed/avatar3/100/100",
+      "imageHint": "person portrait"
+    }
+  ]
 }
