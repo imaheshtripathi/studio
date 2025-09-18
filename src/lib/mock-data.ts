@@ -55,4 +55,24 @@ export const mockIssues: Issue[] = [
     reportedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), // 5 days ago
     imageUrl: 'https://picsum.photos/seed/garbage1/400/300'
   },
+  {
+    id: 'issue-4',
+    title: 'Broken playground swing',
+    description: 'A swing in the Childrens Park is broken and is dangerous for kids.',
+    location: 'Childrens Park, Morabadi, Ranchi',
+    status: 'New',
+    citizenId: 'citizen-3',
+    citizenName: 'Priya Sharma',
+    reportedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+  },
+  {
+    id: 'issue-5',
+    title: 'Water logging after rain',
+    description: 'The main road in front of the hospital gets waterlogged every time it rains. It is causing a lot of inconvenience to patients and staff.',
+    location: 'In front of Sadar Hospital, Ranchi',
+    status: 'In Progress',
+    citizenId: 'citizen-4',
+    citizenName: 'Anil Mehta',
+    reportedAt: new Date(Date.now() - 36 * 60 * 60 * 1000).toISOString(), // 36 hours ago
+  }
 ];
